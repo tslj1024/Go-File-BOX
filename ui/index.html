@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/__gfb__/style.css?v=1.0"/>
+</head>
+<body>
+<div class="container">
+    <!-- 面包屑：📁 / a / b -->
+    <div class="breadcrumb">
+        {{range $i, $crumb := .Breadcrumbs}}
+        {{if $i}}<span class="sep"> / </span>{{end}}
+        <h1 >
+            <a href="{{$crumb.URL}}">{{$crumb.Name}}</a>
+        </h1>
+        {{end}}
+    </div>
+
+    <!-- 搜索框 -->
+    <input type="text" id="search" placeholder="Search files..." autofocus/>
+
+    <!-- 文件列表 -->
+    <table id="fileList">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="select-all"></th>
+                <th class="sortable" data-sort="name">Name <span class="sort-indicator"></span></th>
+                <th class="sortable size" data-sort="size">Size <span class="sort-indicator"></span></th>
+                <th class="sortable time" data-sort="time">Modified <span class="sort-indicator"></span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Items}}
+            <tr data-name="{{.Name}}"
+                data-size-bytes="{{.SizeBytes}}"
+                data-mod-time="{{.ModTimeRaw}}"
+                data-url="{{.URL}}">
+                <td>
+                    <input type="checkbox"
+                           class="file-checkbox"
+                           data-url="{{.URL}}"
+                           data-name="{{.Name}}">
+                </td>
+                <td>
+                    <a href="{{.URL}}" class="{{if .IsDir}}dir{{else}}file{{end}}" title="{{.URL}}">
+                        <span class="icon file-icon" is-dir="{{.IsDir}}" file-name="{{.Name}}"></span>
+                        {{.Name}}{{if .IsDir}}/{{end}}
+                    </a>
+                </td>
+                <td class="size">{{.Size}}</td>
+                <td class="time">{{.ModTime}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+
+    <!-- 底部悬浮操作按钮（居中） -->
+    <div id="floating-actions" class="floating-actions hidden">
+        <button class="fab" id="copy-path" title="复制路径">📋</button>
+        <button class="fab" id="copy-link" title="复制链接">🔗</button>
+        <button class="fab" id="download-btn" title="下载">⬇️</button>
+        <button class="fab cancel" id="cancel-select" title="取消选择">✕</button>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        Powered by <strong>Go-File-BOX</strong> •
+        <a href="https://github.com/tslj1024/Go-File-BOX" target="_blank">GitHub</a>
+    </footer>
+</div>
+
+<script src="/__gfb__/script.js?v=1.0"></script>
+</body>
+</html>
